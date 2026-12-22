@@ -5674,9 +5674,9 @@ function montarVitrine(fonte,dados,midias,previa=false,peca=''){
  const dados=JSON.parse(get('dados')),arquivos=JSON.parse(get('arquivos')),projeto=JSON.parse(get('projeto'));
  const fonte={html:get('html'),css:get('css'),js:get('js'),licencas:get('licencas')};
  if(!/^\/admin\/?$/.test(location.pathname)){
-  document.open();
-  document.write(montarVitrine(fonte,dados,arquivos));
-  document.close();
+  document.body.innerHTML='<iframe title="Uai Chico Artesanatos" style="display:block;width:100%;height:100vh;border:0"></iframe>';
+  document.body.style.margin='0';
+  document.body.querySelector('iframe').srcdoc=montarVitrine(fonte,dados,arquivos);
   return;
  }
  const inicio='<!doctype html>\n<html lang="pt-BR">'+document.head.outerHTML+'\n<body>\n'+el('app').outerHTML+'\n';
