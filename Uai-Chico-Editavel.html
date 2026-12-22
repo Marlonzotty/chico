@@ -5673,6 +5673,12 @@ function montarVitrine(fonte,dados,midias,previa=false,peca=''){
  const el=id=>document.getElementById(id),get=k=>el('uc-'+k).textContent;
  const dados=JSON.parse(get('dados')),arquivos=JSON.parse(get('arquivos')),projeto=JSON.parse(get('projeto'));
  const fonte={html:get('html'),css:get('css'),js:get('js'),licencas:get('licencas')};
+ if(!/^\/admin\/?$/.test(location.pathname)){
+  document.open();
+  document.write(montarVitrine(fonte,dados,arquivos));
+  document.close();
+  return;
+ }
  const inicio='<!doctype html>\n<html lang="pt-BR">'+document.head.outerHTML+'\n<body>\n'+el('app').outerHTML+'\n';
  const semDados=['projeto','html','css','js','licencas','core'].map(id=>el('uc-'+id).outerHTML).join('\n');
  const fim='\n'+el('uc-editor').outerHTML+'\n</body></html>';

@@ -1,5 +1,7 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/Uai-Chico-Editavel.html" }
+    { "source": "/", "destination": "/Uai-Chico-Editavel.html" },
+    { "source": "/admin", "destination": "/Uai-Chico-Editavel.html" },
+    { "source": "/admin/", "destination": "/Uai-Chico-Editavel.html" }
   ]
 }
